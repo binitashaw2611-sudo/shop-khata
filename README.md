@@ -1,13 +1,13 @@
+# Digital Khata for Neighbourhood Retail (PS-02)
+
+Studio1 Buildathon 2026, Team Bug-off.
+
 ## Team
 
 | Name | Role |
 | --- | --- |
 | Binita Shaw | Lead |
 | Dhriti Ghosh | Member |
-
-# Digital Khata for Neighbourhood Retail (PS-02)
-
-Studio1 Buildathon 2026, Team Bug-off.
 
 ## The problem
 
@@ -27,9 +27,9 @@ Shop owners, their staff, and their regular customers.
 
 Geniffy is the memory layer. Balances never come from memory.
 
-- `memory.py`: the only file that talks to Geniffy. It creates one memory space per shop (`space_for`), saves notes (`remember`), and recalls context before a draft (`recall`).
-- `main.py`: the `/order` and `/payment` endpoints call `remember()` after saving. The `/draft` endpoint calls `recall()` before it builds the draft.
-- `db.py`: the SQLite ledger. Orders and payments are stored here, and dues are calculated here.
+- `memory.py`: The only file that talks to Geniffy. It creates one memory space per shop (`space_for`), saves notes (`remember`), and recalls context before a draft (`recall`).
+- `main.py`: The `/order` and `/payment` endpoints call `remember()` after saving. The `/draft` endpoint calls `recall()` before it builds the draft.
+- `db.py`: The SQLite ledger. Orders and payments are stored here, and dues are calculated here.
 
 Each shop's memory is kept in its own space, so one shop's notes never appear in another's.
 
@@ -43,15 +43,17 @@ Each shop's memory is kept in its own space, so one shop's notes never appear in
 
 ```bash
 python -m venv venv
-venv\Scripts\activate          # Windows
+venv\Scripts\activate
 python -m pip install geniffy python-dotenv fastapi uvicorn
 ```
 
 1. Copy `.env.example` to `.env` and add your Geniffy key after `GENIFFY_API_KEY=`. Never commit `.env`.
 2. Start the server:
-   ```bash
-   python -m uvicorn main:app --reload
-   ```
+
+```bash
+python -m uvicorn main:app --reload
+```
+
 3. Open http://127.0.0.1:8000/docs and try the endpoints.
 
 ## Limitations
@@ -65,4 +67,4 @@ python -m pip install geniffy python-dotenv fastapi uvicorn
 | | |
 | --- | --- |
 | Video (3 minutes) | Link added at submission |
-| Slides (PDF) | [docs/slides.pdf](docs/slides.pdf) |
+| Slides (PDF) | [View Presentation](slides.pdf) |
