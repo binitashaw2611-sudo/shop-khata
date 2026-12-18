@@ -1,70 +1,158 @@
-# Digital Khata for Neighbourhood Retail (PS-02)
+<p align="center">
+  <img src="https://www.buildathon.studio1hq.com/brand-kit/readme-banner.jpg" alt="Buildathon 2026 by Studio1" width="100%" />
+</p>
 
-Studio1 Buildathon 2026, Team Bug-off.
+<h1 align="center">Digital Khata for Neighbourhood Retail</h1>
 
-## Team
+<p align="center">An intelligent digital ledger that helps neighbourhood shopkeepers manage customer orders, payments and repeat purchases using persistent memory.</p>
 
-| Name | Role |
-| --- | --- |
-| Binita Shaw | Lead |
-| Dhriti Ghosh | Member |
+<p align="center">
+  <img src="https://img.shields.io/badge/Buildathon-2026-2f8cff?style=flat-square" />
+  <img src="https://img.shields.io/badge/Problem%20Statement-PS--02-f26a1b?style=flat-square" />
+  <img src="https://img.shields.io/badge/Memory-Geniffy-17b26a?style=flat-square" />
+</p>
 
-## The problem
+<p align="center">
+  <a href="#demo">Demo</a> ·
+  <a href="#the-problem">Problem</a> ·
+  <a href="#how-geniffy-is-used">Geniffy</a> ·
+  <a href="#run-it-locally">Run it</a> ·
+  <a href="#team">Team</a>
+</p>
 
-Para shops in Kolkata take orders on WhatsApp and phone calls. Credit is kept in a paper khata that only the owner understands. Orders get missed and dues go uncollected.
-
-## Who it helps
-
-Shop owners, their staff, and their regular customers.
-
-## What it does
-
-- Records each order and payment for a customer.
-- Shows each customer's current dues from a ledger.
-- Drafts a repeat order from the customer's last order when they send "same as last time."
-
-## How Geniffy is used
-
-Geniffy is the memory layer. Balances never come from memory.
-
-- `memory.py`: The only file that talks to Geniffy. It creates one memory space per shop (`space_for`), saves notes (`remember`), and recalls context before a draft (`recall`).
-- `main.py`: The `/order` and `/payment` endpoints call `remember()` after saving. The `/draft` endpoint calls `recall()` before it builds the draft.
-- `db.py`: The SQLite ledger. Orders and payments are stored here, and dues are calculated here.
-
-Each shop's memory is kept in its own space, so one shop's notes never appear in another's.
-
-## Demo flow
-
-1. Save an order and a payment for a customer (`POST /order`, `POST /payment`).
-2. Restart the server, so the memory is read back from Geniffy.
-3. Recall with "same as last time" (`GET /draft/{shop_id}/{customer}`). The draft repeats the last order, and the dues show the balance.
-
-## Run it locally
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-python -m pip install geniffy python-dotenv fastapi uvicorn
-```
-
-1. Copy `.env.example` to `.env` and add your Geniffy key after `GENIFFY_API_KEY=`. Never commit `.env`.
-2. Start the server:
-
-```bash
-python -m uvicorn main:app --reload
-```
-
-3. Open http://127.0.0.1:8000/docs and try the endpoints.
-
-## Limitations
-
-- Only the "same as last time" phrase is recognised. Parsing "plus 2 kg atta" needs an AI model step, which is not built yet.
-- Reminders, the daily delivery list, and `correct()` are not built yet.
-- Test data only.
+---
 
 ## Demo
 
 | | |
 | --- | --- |
-| Video (3 minutes) | Link added at submission |
+| Video (3 minutes) | Add video link |
+| Live app | Not deployed |
 | Slides (PDF) | [View Presentation](slides.pdf) |
+| Problem statement | PS-02 · Digital Khata for Neighbourhood Retail ([All statements](https://www.buildathon.studio1hq.com/problem-statements)) |
+
+## The problem
+
+Neighbourhood shops in Kolkata commonly receive orders through WhatsApp and phone calls while maintaining customer credit records in traditional paper khatas. This makes tracking orders, payments and outstanding dues difficult, especially when multiple customers and repeat purchases are involved.
+
+Shopkeepers need a simple digital solution that reduces manual work without changing their familiar way of doing business.
+
+## What we built
+
+Shop Khata is a digital ledger designed for neighbourhood retailers.
+
+Users can:
+- Record customer orders and payments digitally.
+- Track individual customer balances and outstanding dues.
+- Generate repeat-order drafts when customers say "same as last time".
+
+It combines a structured SQLite ledger with Geniffy-powered persistent memory to make customer interactions easier and more organised.
+
+## How Geniffy is used
+
+Geniffy acts as the persistent memory layer of Shop Khata. It remembers customer order context across sessions, while financial calculations remain in the SQLite database.
+
+| Step | What happens | Code |
+| --- | --- | --- |
+| Save | Customer order context is saved to Geniffy after recording an order or payment. | [memory.py](memory.py) |
+| Return | The server can restart while previously saved context remains available in Geniffy. | [main.py](main.py) |
+| Retrieve | The draft endpoint recalls the customer's previous order context. | [memory.py](memory.py) |
+| Continue | A repeat-order draft is generated using the recalled information. | [main.py](main.py) |
+
+- **Spaces:** One separate memory space per shop.
+- **Data:** Test data only. Each shop's memory is isolated from other shops.
+- **Financial accuracy:** Orders, payments and dues are maintained in SQLite, not Geniffy memory.
+
+## Impact
+
+Shop Khata aims to make everyday retail management easier by:
+
+- Reducing dependence on handwritten credit records.
+- Making customer dues easier to track.
+- Reducing repetitive order-taking work.
+- Helping shopkeepers recall previous customer purchases.
+- Bringing digital convenience to small neighbourhood retailers.
+
+## How it works
+
+Shop Khata follows a simple architecture:
+
+1. **Order/Payment:** The customer order or payment is received through the FastAPI backend.
+2. **Database:** SQLite stores the transaction and maintains the financial ledger.
+3. **Memory:** Geniffy stores relevant customer order context through `memory.py`.
+4. **Recall:** When a customer requests a repeat order, Geniffy retrieves the previous context.
+5. **Draft:** The backend generates a repeat-order draft while retrieving the actual dues from SQLite.
+
+## Project structure
+
+```text
+shop-khata/
+│
+├── README.md
+├── .env.example
+├── .gitignore
+├── db.py
+├── main.py
+├── memory.py
+└── slides.pdf
+```
+
+## Run it locally
+
+```bash
+git clone https://github.com/binitashaw2611-sudo/shop-khata.git
+
+cd shop-khata
+
+python -m venv venv
+
+venv\Scripts\activate
+
+python -m pip install geniffy python-dotenv fastapi uvicorn
+```
+
+1. Copy `.env.example` to `.env`.
+2. Add your Geniffy API key after `GENIFFY_API_KEY=`.
+3. Start the server:
+
+```bash
+python -m uvicorn main:app --reload
+```
+
+4. Open `http://127.0.0.1:8000/docs` to explore and test the API endpoints.
+
+Never commit `.env` or expose your API keys publicly.
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Frontend | FastAPI Swagger UI |
+| Backend | Python, FastAPI |
+| AI / Memory | Geniffy |
+| Database | SQLite |
+| API Testing | Swagger UI |
+
+## Team
+
+| Name | Role | GitHub |
+| --- | --- | --- |
+| Binita Shaw | Lead | [GitHub](https://github.com/binitashaw2611-sudo) |
+| Dhriti Ghosh | Member | — |
+
+**Team Name:** Bug-off
+
+## Submission checklist
+
+- [x] Project problem statement selected.
+- [x] Geniffy integrated into the core project workflow.
+- [x] Source code uploaded to GitHub.
+- [x] Presentation PDF linked.
+- [ ] Three-minute demo video linked.
+- [ ] Developer feedback form submitted.
+
+---
+
+<p align="center">
+Built at <a href="https://www.buildathon.studio1hq.com">Buildathon 2026</a> by Studio1 · Memory by <a href="https://geniffy.com">Geniffy</a>
+</p>
