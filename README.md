@@ -27,7 +27,7 @@
 | | |
 | --- | --- |
 | Video (3 minutes) | Add video link |
-| Live app | Not deployed |
+| Live app | https://shop-khata-v9du.onrender.com/docs |
 | Slides (PDF) | [View Presentation](slides.pdf) |
 | Problem statement | PS-02 · Digital Khata for Neighbourhood Retail ([All statements](https://www.buildathon.studio1hq.com/problem-statements)) |
 
