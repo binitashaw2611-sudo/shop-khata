@@ -148,8 +148,8 @@ Never commit `.env` or expose your API keys publicly.
 - [x] Geniffy integrated into the core project workflow.
 - [x] Source code uploaded to GitHub.
 - [x] Presentation PDF linked.
-- [ ] Three-minute demo video linked.
-- [ ] Developer feedback form submitted.
+- [x] Three-minute demo video linked.
+- [x] Developer feedback form submitted.
 
 ---
 
