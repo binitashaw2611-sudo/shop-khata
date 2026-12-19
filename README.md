@@ -26,7 +26,7 @@
 
 | | |
 | --- | --- |
-| Video (3 minutes) | Add video link |
+| Video (3 minutes) | https://drive.google.com/file/d/1uxUl7ZDQl1xYY2ourhXdiARJBcWjOVEI/view?usp=sharing |
 | Live app | https://shop-khata-v9du.onrender.com/docs |
 | Slides (PDF) | [View Presentation](slides.pdf) |
 | Problem statement | PS-02 · Digital Khata for Neighbourhood Retail ([All statements](https://www.buildathon.studio1hq.com/problem-statements)) |
@@ -138,7 +138,7 @@ Never commit `.env` or expose your API keys publicly.
 | Name | Role | GitHub |
 | --- | --- | --- |
 | Binita Shaw | Lead | [GitHub](https://github.com/binitashaw2611-sudo) |
-| Dhriti Ghosh | Member | — |
+| Dhriti Ghosh | Member | [GitHub](https://github.com/ghoshdhriti84-pixel) |
 
 **Team Name:** Bug-off
 
